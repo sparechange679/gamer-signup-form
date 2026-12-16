@@ -59,9 +59,10 @@ ID readout, and every row status as OK.
 
 ### Links
 
-- Solution URL: Not yet published
-- Live Site URL: Not yet deployed - open `index.html` in a browser, or serve the folder with any static file server (for
-  example `npx serve .`)
+- Solution URL: [Source Code](https://github.com/sparechange679/gamer-signup-form.git)
+- Live Site URL: [Gamer Signup Form](https://sparechange679.github.io/gamer-signup-form/)
+- Open `index.html` in a browser, or serve the folder with any static file server (for
+  example, `python3 -m http.server 8000 .`)
 
 ## My process
 
