@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/images/favicon/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="./assets/images/favicon/favicon-16x16.png">
+  <link rel="icon" type="image/x-icon" href="./assets/images/favicon/favicon.ico">
+  <link rel="manifest" href="./assets/images/favicon/site.webmanifest">
+    <title>Frontend Mentor | Gamer sign-up form</title>
+    <link rel="stylesheet" href="./style.css">
+    <script src="./script.js" defer></script>
+</head>
+<body>
+
+<main class="layout">
+    <!-- Brand column -->
+    <section class="brand" aria-labelledby="page-title">
+        <p class="brand-top">
+            <img class="logo" src="./assets/images/logo.svg" alt="NEONCORE" width="169" height="32">
+            <span class="ready-count ready-count--top" aria-hidden="true">0/5 ready</span>
+        </p>
+
+        <div class="brand-intro">
+            <h1 class="page-title" id="page-title"><span class="slashes" aria-hidden="true">//</span>Join the nexus</h1>
+            <p class="tagline">Initialize your NEONCORE identity</p>
+        </div>
+
+        <div class="operator" aria-label="Operator ID status">
+            <div class="operator-head">
+                <span class="operator-label">Operator ID</span>
+                <span class="ready-count ready-count--main">0/5 ready</span>
+            </div>
+            <p class="operator-id is-unassigned" id="operator-id">Unassigned</p>
+            <ul class="operator-rows">
+                <li class="operator-row" data-row="callsign">
+                    <span class="row-label">Callsign</span>
+                    <span class="row-leader" aria-hidden="true"></span>
+                    <span class="row-status" data-status>Pending</span>
+                </li>
+                <li class="operator-row" data-row="email">
+                    <span class="row-label">Email</span>
+                    <span class="row-leader" aria-hidden="true"></span>
+                    <span class="row-status" data-status>Pending</span>
+                </li>
+                <li class="operator-row" data-row="password">
+                    <span class="row-label">Password</span>
+                    <span class="row-leader" aria-hidden="true"></span>
+                    <span class="row-status" data-status>Pending</span>
+                </li>
+                <li class="operator-row" data-row="confirm">
+                    <span class="row-label">Confirm</span>
+                    <span class="row-leader" aria-hidden="true"></span>
+                    <span class="row-status" data-status>Pending</span>
+                </li>
+                <li class="operator-row" data-row="terms">
+                    <span class="row-label">Terms</span>
+                    <span class="row-leader" aria-hidden="true"></span>
+                    <span class="row-status" data-status>Required</span>
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Sign-up panel -->
+    <section class="panel" id="panel">
+        <p class="visually-hidden" id="form-status" role="status" aria-live="polite"></p>
+
+        <div id="form-view">
+            <form id="signup-form" novalidate>
+                <div class="form-head">
+                    <p class="form-head-title">New operator</p>
+                    <p class="form-head-note">
+                        <span class="note-long">All fields required</span><span class="note-short">All required</span>
+                    </p>
+                </div>
+
+                <!-- Callsign -->
+                <div class="field" data-field="callsign">
+                    <label class="field-label" for="callsign">Callsign</label>
+                    <div class="control">
+                        <input
+                                class="text-input"
+                                type="text"
+                                id="callsign"
+                                name="callsign"
+                                placeholder="e.g. Vortex_07"
+                                autocomplete="username"
+                                spellcheck="false"
+                                required
+                                aria-describedby="callsign-hint"
+                        >
+                        <span class="check-icon" data-check hidden>
+                <img src="./assets/images/icon-tick-20.svg" alt="" width="20" height="20">
+              </span>
+                    </div>
+                    <p class="hint" id="callsign-hint">3-20 characters: letters, numbers, _ or -</p>
+                    <p class="error" id="callsign-error" hidden>
+                        <img class="error-icon" src="./assets/images/icon-alert.svg" alt="" width="16" height="16">
+                        <span data-error-text></span>
+                    </p>
+                </div>
+
+                <!-- Email -->
+                <div class="field" data-field="email">
+                    <label class="field-label" for="email">Email</label>
+                    <div class="control">
+                        <input
+                                class="text-input"
+                                type="email"
+                                id="email"
+                                name="email"
+                                placeholder="you@example.com"
+                                autocomplete="email"
+                                inputmode="email"
+                                spellcheck="false"
+                                required
+                        >
+                        <span class="check-icon" data-check hidden>
+                <img src="./assets/images/icon-tick-20.svg" alt="" width="20" height="20">
+              </span>
+                    </div>
+                    <p class="error" id="email-error" hidden>
+                        <img class="error-icon" src="./assets/images/icon-alert.svg" alt="" width="16" height="16">
+                        <span data-error-text></span>
+                    </p>
+                </div>
+
+                <!-- Password -->
+                <div class="field" data-field="password">
+                    <label class="field-label" for="password">Password</label>
+                    <div class="control">
+                        <input
+                                class="text-input password-input"
+                                type="password"
+                                id="password"
+                                name="password"
+                                placeholder=""
+                                autocomplete="new-password"
+                                required
+                                aria-describedby="password-hint"
+                        >
+                        <span class="check-icon check-icon--password" data-check hidden>
+                <img src="./assets/images/icon-tick-20.svg" alt="" width="20" height="20">
+              </span>
+                        <button class="eye-button" type="button" data-eye-for="password" aria-label="Show password"
+                                aria-controls="password" aria-pressed="false">
+                            <img src="./assets/images/icon-eye.svg" alt="" width="20" height="20">
+                        </button>
+                    </div>
+
+                    <div class="meter" id="password-meter" role="meter" aria-label="Password strength" aria-valuemin="0"
+                         aria-valuemax="4" aria-valuenow="0">
+                        <span class="segment" aria-hidden="true"></span>
+                        <span class="segment" aria-hidden="true"></span>
+                        <span class="segment" aria-hidden="true"></span>
+                        <span class="segment" aria-hidden="true"></span>
+                    </div>
+
+                    <div class="password-meta">
+                        <p class="hint" id="password-hint">At least 8 characters</p>
+                        <p class="error error--inline" id="password-error" hidden>
+                            <img class="error-icon" src="./assets/images/icon-alert.svg" alt="" width="16" height="16">
+                            <span data-error-text></span>
+                        </p>
+                        <span class="strength-label" id="strength-label" aria-hidden="true"></span>
+                    </div>
+                </div>
+
+                <!-- Confirm password -->
+                <div class="field" data-field="confirm">
+                    <label class="field-label" for="confirm">Confirm password</label>
+                    <div class="control">
+                        <input
+                                class="text-input password-input"
+                                type="password"
+                                id="confirm"
+                                name="confirm"
+                                placeholder=""
+                                autocomplete="new-password"
+                                required
+                        >
+                        <span class="check-icon check-icon--password" data-check hidden>
+                <img src="./assets/images/icon-tick-20.svg" alt="" width="20" height="20">
+              </span>
+                        <button class="eye-button" type="button" data-eye-for="confirm"
+                                aria-label="Show confirm password" aria-controls="confirm" aria-pressed="false">
+                            <img src="./assets/images/icon-eye.svg" alt="" width="20" height="20">
+                        </button>
+                    </div>
+                    <p class="error" id="confirm-error" hidden>
+                        <img class="error-icon" src="./assets/images/icon-alert.svg" alt="" width="16" height="16">
+                        <span data-error-text></span>
+                    </p>
+                </div>
+
+                <!-- Terms -->
+                <div class="field field--terms" data-field="terms">
+                    <div class="terms-row">
+                        <input class="checkbox" type="checkbox" id="terms" name="terms" required>
+                        <label class="terms-label" for="terms">
+                            I accept the <a href="#">Terms</a> and <a href="#">Privacy Policy</a>.
+                        </label>
+                    </div>
+                    <p class="error error--terms" id="terms-error" hidden>
+                        <img class="error-icon" src="./assets/images/icon-alert.svg" alt="" width="16" height="16">
+                        <span data-error-text></span>
+                    </p>
+                </div>
+
+                <button class="btn btn--submit" type="submit" id="submit-btn">
+                    <span class="btn-label" id="submit-label">Initialize account</span>
+                </button>
+
+                <p class="login-line">Already an operator? <a href="#">Log in</a></p>
+            </form>
+        </div>
+
+        <!-- Success view -->
+        <div id="success-view" hidden>
+            <img class="success-icon" src="./assets/images/icon-hex-check.svg" alt="" width="78" height="72">
+            <h2 class="success-title" id="success-title" tabindex="-1"><span class="slashes"
+                                                                             aria-hidden="true">//</span>Handshake
+                complete</h2>
+            <p class="success-text">Operator <span class="success-callsign" id="success-callsign"></span> provisioned.
+                Your account is ready.</p>
+            <a class="btn success-btn" href="#">Continue to log in</a>
+        </div>
+
+    </section>
+</main>
+
+<footer class="attribution">
+    Challenge by <a href="https://www.frontendmentor.io?ref=challenge">Frontend Mentor</a>.
+    Coded by <a href="https://www.frontendmentor.io/profile/sparechange679">Blessings Kishindo Sabuni</a>.
+</footer>
+
+</body>
+</html>
